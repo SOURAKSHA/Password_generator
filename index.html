@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: steelblue;
+      font-family: "Poppins", sans-serif;
+    }
+    .container {
+      position: relative;
+      max-width: 350px;
+      width: 100%;
+      background: #f1f1f1;
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+    .container .input-box {
+      position: relative;
+      height: 50px;
+    }
+    .container .input-box input {
+      height: 100%;
+      width: 100%;
+      border-radius: 8px;
+      padding: 0 45px 0 15px;
+      border: 1px solid #aaa;
+      background-color: transparent;
+      outline: none;
+      font-size: 16px;
+    }
+    .container .input-box #copy-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      color: #707070;
+      font-size: 20px;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+    .container .range-box {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .container .range-box input {
+      width: 100%;
+      height: 5px;
+      accent-color: steelblue;
+      cursor: pointer;
+    }
+    .container .range-box .slider-number {
+      min-width: 30px;
+      text-align: right;
+      font-size: 17px;
+      color: #707070;
+    }
+    .container button {
+      width: 100%;
+      color: #fff;
+      padding: 12px 0;
+      margin-top: 20px;
+      background: steelblue;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .container button:hover {
+      background: #4682b4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="input-box">
+      <input type="text" id="passwordInput" readonly />
+      <i class="fas fa-copy" id="copy-btn" title="Copy Password"></i>
+    </div>
+    <div class="range-box">
+      <input type="range" min="6" max="40" value="8" id="range" />
+      <span class="slider-number" id="slider-number">8</span>
+    </div>
+    <button class="generate-button" id="generate-button">
+      Generate Password
+    </button>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById("passwordInput");
+    const copyBtn = document.getElementById("copy-btn");
+    const rangeSlider = document.getElementById("range");
+    const sliderNumber = document.getElementById("slider-number");
+    const generateBtn = document.getElementById("generate-button");
+
+    // Generate password function
+    const generatePass = () => {
+      let newPass = "";
+      let allChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890()[]<>&%@#";
+      for (let i = 0; i < rangeSlider.value; i++) {
+        newPass += allChars[Math.floor(Math.random() * allChars.length)];
+      }
+      passwordInput.value = newPass;
+    };
+
+    // Call on page load
+    generatePass();
+
+    // Copy to clipboard
+    copyBtn.addEventListener("click", () => {
+      passwordInput.select();
+      document.execCommand("copy");
+      copyBtn.classList.remove("fa-copy");
+      copyBtn.classList.add("fa-check");
+      setTimeout(() => {
+        copyBtn.classList.remove("fa-check");
+        copyBtn.classList.add("fa-copy");
+      }, 1000);
+    });
+
+    // Update slider number
+    rangeSlider.addEventListener("input", () => {
+      sliderNumber.textContent = rangeSlider.value;
+    });
+
+    // Generate on button click
+    generateBtn.addEventListener("click", generatePass);
+  </script>
+
+</body>
+</html>
